@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% block title %}Patient Dashboard{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="breadcrumb">Patient Portal</div>
+  <h1 class="page-title">Welcome, {{ session.name }} 👋</h1>
+  <p class="page-subtitle">Your quantum-secured health records dashboard</p>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card" style="--accent:var(--primary)">
+    <div class="stat-value">{{ rx_count }}</div>
+    <div class="stat-label">Prescriptions</div>
+  </div>
+  <div class="stat-card" style="--accent:var(--teal)">
+    <div class="stat-value">{{ appt_count }}</div>
+    <div class="stat-label">Appointments</div>
+  </div>
+  <div class="stat-card" style="--accent:var(--success)">
+    <div class="stat-value">✓</div>
+    <div class="stat-label">Kyber Keys Active</div>
+  </div>
+  <div class="stat-card" style="--accent:var(--purple)">
+    <div class="stat-value">✓</div>
+    <div class="stat-label">FALCON Signed</div>
+  </div>
+</div>
+
+{% if notifications %}
+<div class="card" style="border-color:rgba(79,142,247,.3);margin-bottom:20px">
+  <div class="card-header">
+    <div class="card-title">🔔 Notifications</div>
+    <span class="badge badge-primary">{{ notifications|length }} new</span>
+  </div>
+  {% for n in notifications %}
+  <div style="padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;color:var(--text2)">
+    {{ n.message }}
+    <span style="font-size:11px;color:var(--text3);float:right">{{ n.created_at }}</span>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+  <!-- Recent Prescriptions -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Recent Prescriptions</div>
+      <a href="{{ url_for('patient.prescriptions') }}" class="btn btn-outline btn-sm">View All</a>
+    </div>
+    {% if prescriptions %}
+    {% for rx in prescriptions[:5] %}
+    <div style="padding:12px 0;border-bottom:1px solid var(--border)">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-size:14px;font-weight:500">Dr. {{ rx.doctor_name }}</div>
+          <div style="font-size:12px;color:var(--text3);font-family:var(--mono)">{{ rx.rx_id[:16] }}…</div>
+        </div>
+        <div style="display:flex;gap:6px">
+          {% if rx.revoked %}
+          <span class="badge badge-danger">Revoked</span>
+          {% else %}
+          <span class="badge badge-success">Active</span>
+          {% endif %}
+          <a href="{{ url_for('patient.view_prescription', rx_id=rx.rx_id) }}" class="btn btn-outline btn-sm">View</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <div style="color:var(--text3);font-size:14px;padding:20px 0;text-align:center">
+      No prescriptions yet. Book an appointment with a doctor.
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Appointments -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Appointments</div>
+      <a href="{{ url_for('patient.doctor_list') }}" class="btn btn-primary btn-sm">+ Book New</a>
+    </div>
+    {% if appointments %}
+    {% for appt in appointments[:5] %}
+    <div style="padding:12px 0;border-bottom:1px solid var(--border)">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-size:14px;font-weight:500">Dr. {{ appt.doctor_name }}</div>
+          <div style="font-size:12px;color:var(--text3)">ID: {{ appt.appt_id[:8] }}</div>
+        </div>
+        {% if appt.completed %}
+        <span class="badge badge-teal">Completed</span>
+        {% elif appt.confirmed %}
+        <span class="badge badge-success">Confirmed 🔑</span>
+        {% else %}
+        <span class="badge badge-warning">Pending</span>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <div style="color:var(--text3);font-size:14px;padding:20px 0;text-align:center">
+      No appointments yet. <a href="{{ url_for('patient.doctor_list') }}" style="color:var(--primary)">Find a doctor →</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Security Status -->
+<div class="card" style="margin-top:20px">
+  <div class="card-header">
+    <div class="card-title">🛡 Cryptographic Security Status</div>
+    <span class="security-chip">Quantum-Safe</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+    <div style="background:var(--bg3);padding:14px;border-radius:var(--radius);border:1px solid var(--border)">
+      <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Key Exchange</div>
+      <div style="font-size:14px;font-weight:600;color:var(--teal)">CRYSTALS-Kyber-512</div>
+      <div style="font-size:11px;color:var(--text3)">Post-quantum KEM</div>
+    </div>
+    <div style="background:var(--bg3);padding:14px;border-radius:var(--radius);border:1px solid var(--border)">
+      <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Data Encryption</div>
+      <div style="font-size:14px;font-weight:600;color:var(--primary)">AES-256-GCM</div>
+      <div style="font-size:11px;color:var(--text3)">HKDF-SHA3 derived</div>
+    </div>
+    <div style="background:var(--bg3);padding:14px;border-radius:var(--radius);border:1px solid var(--border)">
+      <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Signatures</div>
+      <div style="font-size:14px;font-weight:600;color:var(--purple)">FALCON-512</div>
+      <div style="font-size:11px;color:var(--text3)">Lattice-based</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

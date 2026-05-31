@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>{% block title %}QuantumEMR{% endblock %} — Quantum-Safe Health Records</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0e1a;--bg2:#111827;--bg3:#1a2235;
+  --card:#151e30;--border:#1e2d44;--border2:#243350;
+  --text:#e2e8f4;--text2:#8899bb;--text3:#566080;
+  --primary:#4f8ef7;--primary2:#3a6fd4;--primary-glow:rgba(79,142,247,.15);
+  --success:#34d399;--warning:#fbbf24;--danger:#f87171;
+  --teal:#2dd4bf;--purple:#a78bfa;--coral:#fb923c;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius2:16px;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+
+/* Layout */
+.app-wrapper{display:flex;min-height:100vh}
+.sidebar{width:240px;background:var(--bg2);border-right:1px solid var(--border);padding:0;flex-shrink:0;display:flex;flex-direction:column;position:fixed;height:100vh;z-index:10}
+.main-content{margin-left:240px;flex:1;padding:32px;min-height:100vh}
+.sidebar-logo{padding:24px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.logo-icon{width:36px;height:36px;background:var(--primary);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.logo-text{font-size:15px;font-weight:700;letter-spacing:-.3px}
+.logo-sub{font-size:10px;color:var(--text3);letter-spacing:.5px;text-transform:uppercase}
+.nav{padding:16px 12px;flex:1}
+.nav-section{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);padding:8px 8px 4px;margin-top:12px}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--radius);color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;transition:all .15s;margin-bottom:2px}
+.nav a:hover{background:var(--bg3);color:var(--text)}
+.nav a.active{background:var(--primary-glow);color:var(--primary);border-left:2px solid var(--primary);padding-left:8px}
+.nav-icon{width:18px;text-align:center;font-size:15px}
+.sidebar-bottom{padding:16px;border-top:1px solid var(--border)}
+.user-chip{display:flex;align-items:center;gap:10px;padding:8px;border-radius:var(--radius);background:var(--bg3)}
+.user-avatar{width:32px;height:32px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.user-name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-role{font-size:11px;color:var(--text3);text-transform:capitalize}
+
+/* Page header */
+.page-header{margin-bottom:28px}
+.page-title{font-size:24px;font-weight:700;letter-spacing:-.5px;margin-bottom:4px}
+.page-subtitle{color:var(--text2);font-size:14px}
+.breadcrumb{font-size:12px;color:var(--text3);margin-bottom:8px}
+.breadcrumb a{color:var(--text2);text-decoration:none}
+.breadcrumb a:hover{color:var(--primary)}
+
+/* Cards */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);padding:24px;margin-bottom:20px}
+.card-sm{padding:16px}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.card-title{font-size:16px;font-weight:600}
+.card-meta{font-size:12px;color:var(--text3)}
+
+/* Stats grid */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:28px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);padding:20px;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent,var(--primary))}
+.stat-value{font-size:32px;font-weight:700;line-height:1;margin-bottom:4px;color:var(--accent,var(--primary))}
+.stat-label{font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius);border:none;font-family:var(--font);font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;transition:all .15s}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary2)}
+.btn-outline{background:transparent;color:var(--text2);border:1px solid var(--border2)}
+.btn-outline:hover{background:var(--bg3);color:var(--text)}
+.btn-danger{background:rgba(248,113,113,.1);color:var(--danger);border:1px solid rgba(248,113,113,.2)}
+.btn-danger:hover{background:rgba(248,113,113,.2)}
+.btn-success{background:rgba(52,211,153,.1);color:var(--success);border:1px solid rgba(52,211,153,.2)}
+.btn-success:hover{background:rgba(52,211,153,.2)}
+.btn-sm{padding:5px 10px;font-size:12px}
+.btn-lg{padding:12px 24px;font-size:15px}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.badge-primary{background:rgba(79,142,247,.15);color:var(--primary)}
+.badge-success{background:rgba(52,211,153,.15);color:var(--success)}
+.badge-warning{background:rgba(251,191,36,.15);color:var(--warning)}
+.badge-danger{background:rgba(248,113,113,.15);color:var(--danger)}
+.badge-purple{background:rgba(167,139,250,.15);color:var(--purple)}
+.badge-teal{background:rgba(45,212,191,.15);color:var(--teal)}
+
+/* Tables */
+.table-wrap{overflow-x:auto;border-radius:var(--radius2);border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--bg3);padding:12px 16px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);font-weight:600;border-bottom:1px solid var(--border)}
+td{padding:13px 16px;border-bottom:1px solid var(--border);color:var(--text2)}
+td:first-child{color:var(--text)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+
+/* Forms */
+.form-group{margin-bottom:18px}
+label{display:block;font-size:13px;font-weight:500;color:var(--text2);margin-bottom:6px}
+input,select,textarea{width:100%;padding:10px 12px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);font-family:var(--font);font-size:14px;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-glow)}
+textarea{resize:vertical;min-height:80px}
+select option{background:var(--bg2)}
+.form-hint{font-size:12px;color:var(--text3);margin-top:4px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* Alerts & Flash */
+.alerts{margin-bottom:20px}
+.alert{padding:12px 16px;border-radius:var(--radius);font-size:14px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.alert-error{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.2);color:var(--danger)}
+.alert-success{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.2);color:var(--success)}
+.alert-info{background:rgba(79,142,247,.1);border:1px solid rgba(79,142,247,.2);color:var(--primary)}
+.alert-warning{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.2);color:var(--warning)}
+
+/* Security chip */
+.security-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.2);border-radius:20px;font-size:11px;color:var(--teal);font-family:var(--mono)}
+.security-chip::before{content:'🔒';font-size:10px}
+
+/* Hash display */
+.hash{font-family:var(--mono);font-size:11px;color:var(--text3);word-break:break-all;background:var(--bg3);padding:6px 10px;border-radius:6px;border:1px solid var(--border)}
+
+/* Mobile */
+@media(max-width:768px){
+  .sidebar{width:200px}
+  .main-content{margin-left:200px;padding:20px}
+  .form-grid{grid-template-columns:1fr}
+}
+</style>
+{% block extra_styles %}{% endblock %}
+</head>
+<body>
+<div class="app-wrapper">
+  {% if session.user_id %}
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">⚛</div>
+      <div>
+        <div class="logo-text">QuantumEMR</div>
+        <div class="logo-sub">Quantum-Safe Records</div>
+      </div>
+    </div>
+    <div class="nav">
+      {% if session.role == 'patient' %}
+      <div class="nav-section">Patient</div>
+      <a href="{{ url_for('patient.dashboard') }}" class="{{ 'active' if request.endpoint == 'patient.dashboard' }}">
+        <span class="nav-icon">▦</span> Dashboard
+      </a>
+      <a href="{{ url_for('patient.doctor_list') }}" class="{{ 'active' if request.endpoint == 'patient.doctor_list' }}">
+        <span class="nav-icon">⚕</span> Find Doctors
+      </a>
+      <a href="{{ url_for('patient.prescriptions') }}" class="{{ 'active' if request.endpoint == 'patient.prescriptions' }}">
+        <span class="nav-icon">Rx</span> Prescriptions
+      </a>
+      {% elif session.role == 'doctor' %}
+      <div class="nav-section">Doctor</div>
+      <a href="{{ url_for('doctor.dashboard') }}" class="{{ 'active' if request.endpoint == 'doctor.dashboard' }}">
+        <span class="nav-icon">▦</span> Dashboard
+      </a>
+      <a href="{{ url_for('doctor.appointments') }}" class="{{ 'active' if request.endpoint == 'doctor.appointments' }}">
+        <span class="nav-icon">📅</span> Appointments
+      </a>
+      <a href="{{ url_for('doctor.patients') }}" class="{{ 'active' if request.endpoint == 'doctor.patients' }}">
+        <span class="nav-icon">👥</span> Patients
+      </a>
+      {% elif session.role == 'admin' %}
+      <a href="{{ url_for('admin.dashboard') }}"><span class="nav-icon">▦</span> Admin</a>
+      <a href="{{ url_for('admin.audit_log') }}"><span class="nav-icon">📋</span> Audit Log</a>
+      {% endif %}
+      <div class="nav-section">Security</div>
+      <a href="/security-info"><span class="nav-icon">🛡</span> Crypto Status</a>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="user-chip">
+        <div class="user-avatar">{{ session.name[0].upper() if session.name else 'U' }}</div>
+        <div>
+          <div class="user-name">{{ session.name }}</div>
+          <div class="user-role">{{ session.role }}</div>
+        </div>
+      </div>
+      <a href="{{ url_for('auth.logout') }}" class="btn btn-outline btn-sm" style="width:100%;margin-top:8px;justify-content:center">Logout</a>
+    </div>
+  </nav>
+  {% endif %}
+  <main class="main-content {% if not session.user_id %}full-width{% endif %}">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="alerts">
+      {% for cat, msg in messages %}
+      <div class="alert alert-{{ cat }}">{{ msg }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+<style>
+.full-width{margin-left:0!important}
+</style>
+</body>
+</html>

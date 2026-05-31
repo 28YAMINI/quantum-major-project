@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Appointments{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="breadcrumb"><a href="{{ url_for('doctor.dashboard') }}">Dashboard</a> / Appointments</div>
+  <h1 class="page-title">Appointments</h1>
+  <p class="page-subtitle">Manage patient appointments and Kyber key exchanges</p>
+</div>
+
+{% if appointments %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Patient</th><th>Appointment ID</th><th>Key Exchange</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for appt in appointments %}
+      <tr>
+        <td>{{ appt.patient_name }}</td>
+        <td><span style="font-family:var(--mono);font-size:12px">{{ appt.appt_id[:16] }}…</span></td>
+        <td>
+          {% if appt.kyber_exchange_data %}
+          <span class="badge badge-teal">🔑 Done</span>
+          {% else %}
+          <span class="badge badge-warning">Pending</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if appt.completed %}<span class="badge badge-teal">Completed</span>
+          {% elif appt.confirmed %}<span class="badge badge-success">Confirmed</span>
+          {% else %}<span class="badge badge-warning">Pending</span>{% endif %}
+        </td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            {% if not appt.confirmed %}
+            <form method="POST" action="{{ url_for('doctor.confirm_appointment', appt_id=appt.appt_id) }}">
+              <button type="submit" class="btn btn-success btn-sm">🔑 Confirm</button>
+            </form>
+            {% elif not appt.completed %}
+            <a href="{{ url_for('doctor.write_prescription', appt_id=appt.appt_id) }}" class="btn btn-primary btn-sm">✍ Prescribe</a>
+            {% else %}
+            <span style="font-size:12px;color:var(--text3)">Done</span>
+            {% endif %}
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="card" style="text-align:center;padding:60px">
+  <div style="font-size:48px;margin-bottom:16px">📅</div>
+  <div style="font-size:18px;font-weight:600">No appointments yet</div>
+  <div style="color:var(--text3);font-size:14px;margin-top:8px">Patients will appear here after booking</div>
+</div>
+{% endif %}
+{% endblock %}

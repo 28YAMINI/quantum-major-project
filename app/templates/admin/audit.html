@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Audit Log{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="breadcrumb"><a href="{{ url_for('admin.dashboard') }}">Admin</a> / Audit Log</div>
+  <h1 class="page-title">Blockchain Audit Log</h1>
+  <p class="page-subtitle">Immutable on-chain activity trail — {{ audit|length }} entries</p>
+</div>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Action</th><th>Actor</th><th>Resource ID</th><th>Block</th><th>Timestamp</th></tr></thead>
+    <tbody>
+      {% for entry in audit|reverse %}
+      <tr>
+        <td><span class="badge badge-primary">{{ entry.action }}</span></td>
+        <td style="font-family:var(--mono);font-size:12px">{{ entry.actor[:20] }}…</td>
+        <td style="font-family:var(--mono);font-size:11px;color:var(--text3)">{{ entry.resource_id[:24] }}…</td>
+        <td style="font-size:12px;color:var(--text3)">#{{ entry.block }}</td>
+        <td style="font-size:12px;color:var(--text3)">{{ entry.timestamp }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

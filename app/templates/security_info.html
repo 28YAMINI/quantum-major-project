@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}Crypto Status{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">🛡 Cryptographic Security Status</h1>
+  <p class="page-subtitle">Real-time cryptographic algorithm status for this session</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+  <div class="card" style="border-top:3px solid var(--teal)">
+    <div style="font-size:22px;margin-bottom:12px">🔑</div>
+    <div style="font-size:16px;font-weight:700;color:var(--teal);margin-bottom:6px">CRYSTALS-Kyber-512</div>
+    <div style="font-size:12px;color:var(--text3);margin-bottom:12px">Post-Quantum Key Encapsulation</div>
+    <div style="font-size:13px;color:var(--text2);line-height:1.8">
+      <div>Status: <span style="color:var(--success)">✓ Active</span></div>
+      <div>Security: 128-bit post-quantum</div>
+      <div>Lattice: Module-LWE</div>
+      <div>Key size: 800 bytes (pub)</div>
+      <div>Standard: NIST PQC Round 3</div>
+    </div>
+  </div>
+  <div class="card" style="border-top:3px solid var(--purple)">
+    <div style="font-size:22px;margin-bottom:12px">✍</div>
+    <div style="font-size:16px;font-weight:700;color:var(--purple);margin-bottom:6px">FALCON-512</div>
+    <div style="font-size:12px;color:var(--text3);margin-bottom:12px">Lattice-Based Digital Signature</div>
+    <div style="font-size:13px;color:var(--text2);line-height:1.8">
+      <div>Status: <span style="color:var(--success)">✓ Active</span></div>
+      <div>Security: 103-bit post-quantum</div>
+      <div>Lattice: NTRU</div>
+      <div>Sig size: ~666 bytes</div>
+      <div>Standard: NIST PQC Round 3</div>
+    </div>
+  </div>
+  <div class="card" style="border-top:3px solid var(--primary)">
+    <div style="font-size:22px;margin-bottom:12px">🔒</div>
+    <div style="font-size:16px;font-weight:700;color:var(--primary);margin-bottom:6px">AES-256-GCM</div>
+    <div style="font-size:12px;color:var(--text3);margin-bottom:12px">Symmetric Data Encryption</div>
+    <div style="font-size:13px;color:var(--text2);line-height:1.8">
+      <div>Status: <span style="color:var(--success)">✓ Active</span></div>
+      <div>Key: 256-bit (HKDF-SHA3)</div>
+      <div>Mode: GCM (authenticated)</div>
+      <div>Tag: 128-bit integrity</div>
+      <div>Nonce: 96-bit random</div>
+    </div>
+  </div>
+  <div class="card" style="border-top:3px solid var(--success)">
+    <div style="font-size:22px;margin-bottom:12px">⛓</div>
+    <div style="font-size:16px;font-weight:700;color:var(--success);margin-bottom:6px">Ethereum Blockchain</div>
+    <div style="font-size:12px;color:var(--text3);margin-bottom:12px">Immutable Audit Ledger</div>
+    <div style="font-size:13px;color:var(--text2);line-height:1.8">
+      <div>Mode: <span style="color:var(--warning)">Simulation</span></div>
+      <div>Smart contracts: Solidity ^0.8</div>
+      <div>Hashing: Keccak-256</div>
+      <div>Data hash: SHA3-256</div>
+      <div>Consensus: PoA (permissioned)</div>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:4px">
+  <div class="card-title" style="margin-bottom:16px">Why Quantum-Resistant Cryptography?</div>
+  <div style="font-size:14px;color:var(--text2);line-height:1.9">
+    Classical algorithms like <strong>RSA-2048</strong> and <strong>ECDSA P-256</strong> are vulnerable to <em>Shor's algorithm</em> running on a sufficiently powerful quantum computer.
+    A 4000-qubit fault-tolerant quantum computer could break RSA-2048 in hours. NIST estimates quantum supremacy over current PKI within 10–15 years.
+    <br/><br/>
+    <strong>CRYSTALS-Kyber</strong> is based on the hardness of the Module Learning With Errors (M-LWE) problem — believed to resist both classical and quantum attacks.
+    <strong>FALCON</strong> uses NTRU lattices for signatures — compact and fast, with no known quantum speedup.
+    <br/><br/>
+    This system implements <strong>hybrid encryption</strong>: quantum-safe Kyber for key exchange + battle-tested AES-256 for data encryption — the best of both worlds.
+  </div>
+</div>
+{% endblock %}

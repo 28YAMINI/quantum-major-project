@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% block title %}Doctor Dashboard{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="breadcrumb">Doctor Portal</div>
+  <h1 class="page-title">Dr. {{ session.name }}</h1>
+  <p class="page-subtitle">Manage appointments and issue quantum-secure prescriptions</p>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card" style="--accent:var(--warning)">
+    <div class="stat-value">{{ pending|length }}</div>
+    <div class="stat-label">Pending</div>
+  </div>
+  <div class="stat-card" style="--accent:var(--success)">
+    <div class="stat-value">{{ confirmed|length }}</div>
+    <div class="stat-label">Confirmed</div>
+  </div>
+  <div class="stat-card" style="--accent:var(--teal)">
+    <div class="stat-value">{{ completed|length }}</div>
+    <div class="stat-label">Completed</div>
+  </div>
+  <div class="stat-card" style="--accent:var(--primary)">
+    <div class="stat-value">{{ total }}</div>
+    <div class="stat-label">Total</div>
+  </div>
+</div>
+
+{% if notifications %}
+<div class="card" style="border-color:rgba(79,142,247,.3);margin-bottom:20px">
+  <div class="card-header">
+    <div class="card-title">🔔 Notifications</div>
+    <span class="badge badge-primary">{{ notifications|length }}</span>
+  </div>
+  {% for n in notifications %}
+  <div style="padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;color:var(--text2)">{{ n.message }}</div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<!-- Pending Appointments -->
+{% if pending %}
+<div class="card">
+  <div class="card-header">
+    <div class="card-title">⏳ Pending Appointments</div>
+    <span class="badge badge-warning">{{ pending|length }} pending</span>
+  </div>
+  <div class="table-wrap" style="border:none">
+    <table>
+      <thead>
+        <tr><th>Patient</th><th>Appointment ID</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        {% for appt in pending %}
+        <tr>
+          <td>{{ appt.patient_name }}</td>
+          <td><span style="font-family:var(--mono);font-size:12px">{{ appt.appt_id[:16] }}…</span></td>
+          <td>
+            <form method="POST" action="{{ url_for('doctor.confirm_appointment', appt_id=appt.appt_id) }}">
+              <button type="submit" class="btn btn-success btn-sm">🔑 Confirm + Kyber Exchange</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+
+<!-- Confirmed Appointments -->
+{% if confirmed %}
+<div class="card">
+  <div class="card-header">
+    <div class="card-title">✅ Ready for Prescription</div>
+    <span class="badge badge-success">{{ confirmed|length }}</span>
+  </div>
+  <div class="table-wrap" style="border:none">
+    <table>
+      <thead>
+        <tr><th>Patient</th><th>Key Exchange</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        {% for appt in confirmed %}
+        <tr>
+          <td>{{ appt.patient_name }}</td>
+          <td>
+            {% if appt.kyber_exchange_data %}
+            <span class="badge badge-teal">🔑 Kyber Done</span>
+            {% else %}
+            <span class="badge badge-warning">Pending</span>
+            {% endif %}
+          </td>
+          <td>
+            <a href="{{ url_for('doctor.write_prescription', appt_id=appt.appt_id) }}" class="btn btn-primary btn-sm">✍ Write Prescription</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+
+<!-- Crypto Status -->
+<div class="card" style="margin-top:4px">
+  <div class="card-header">
+    <div class="card-title">🔑 Key Exchange Protocol</div>
+    <span class="security-chip">CRYSTALS-Kyber-512</span>
+  </div>
+  <div style="font-size:13px;color:var(--text2);line-height:2">
+    When you confirm an appointment:<br/>
+    1. System fetches patient's <strong>Kyber-512 public key</strong> from blockchain.<br/>
+    2. Encapsulates a shared secret → stores ciphertext on-chain for patient.<br/>
+    3. Shared secret used to derive <strong>AES-256-GCM</strong> key (via HKDF-SHA3).<br/>
+    4. Prescription encrypted and uploaded; hash stored on blockchain immutably.
+  </div>
+</div>
+{% endblock %}

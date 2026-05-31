@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Patients{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="breadcrumb"><a href="{{ url_for('doctor.dashboard') }}">Dashboard</a> / Patients</div>
+  <h1 class="page-title">Registered Patients</h1>
+  <p class="page-subtitle">View patients who have granted you access to their records</p>
+</div>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Name</th><th>Email</th><th>Wallet</th><th>Access</th></tr></thead>
+    <tbody>
+      {% for p in patients %}
+      <tr>
+        <td>{{ p.name }}</td>
+        <td style="color:var(--text2);font-size:13px">{{ p.email }}</td>
+        <td><span class="hash" style="font-size:10px">{{ p.wallet_address[:18] if p.wallet_address else 'N/A' }}…</span></td>
+        <td>
+          {% if p.has_access %}<span class="badge badge-success">✓ Access Granted</span>
+          {% else %}<span class="badge badge-warning">No Access</span>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

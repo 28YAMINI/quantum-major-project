@@ -1,0 +1,163 @@
+{
+  "users": {
+    "bf556823-28b8-434a-a7de-3bbc63e7d04f": {
+      "user_id": "bf556823-28b8-434a-a7de-3bbc63e7d04f",
+      "wallet": "0x0db1d4adbe5ea6e29ffb07da0a5b2dbe2ebb954e",
+      "name": "Dr. Arjun Sharma",
+      "role": "doctor",
+      "email": "arjun@quantumemr.com",
+      "kyber_public_key": "sZCoA9sx7TotKLXs7cAXpdJCGfVrcstLKYbBtaKuahzPc8g4ac8Yg0sQHNQPNdHApBYRdm89RE9mXFhHhNt1TQvolKhF1SpMlR6UTOfOwMNKa1za+akvxlMqHilAJeTNGzWVMlkJi3RbgdWy9j/Q7K3ggJrPIWDGydaJ1F/9VG5p9M4opeDWua7/sUid4TDi59W7zkzAvHFQ2OH86dwxo0cWTkgQE5cO3Bn7oAMQZK87jYojcMIOTIqZ1s5qWbBV/oYmfpxd2RgigdJjQUXwq3aSglADjaCMcG9gVZz1uuho107ryhGB0DI93oWxRH0aRNZH+X7yOnQ5IeeIL6mmodMc3zD3hl6+5Zm0drDpFh3iT+eoRYpzneiaCBs9YsVITwccIx1K8I10z/mlsE8l/QBcYgNImghWe//Hlwj8GALoB8uZe0H+FAyhMLryPLhiTqk1g3SRbpS8QIazT3qnWLS0sovX3cabAWlXLj7tef7Ms9yk5G50pZMUr18FPC+iAW0Xt1VTm8Uo5CBUzpndlDq4XRJ3HpCF17bOJSpLmlkmYutNH+nyibswt0gRUjnl/sb1xm/YaV3qEIZMUT+nts5qn0hlwjLY0N6fx6gFeuL6j+tj4LnNEwXn9Jn8aruvmy8XlhTZYe8E/rX5TPa88kuKPtZPDD7Mg6LoQRPoOaCWeSxWRUTLI4a/a4BzUOHLoH5FVwPeNOqZNiaCL/7A2Fa39ndj5DvxU6uGnvZs1Uh908ngJxN4090XcA0GzZSBJlbH65zM7fWksoZ2YWIHWKyugYxSQTXLzw3VKrAlvVaJNxddp3VKYR3KUmjaHsDmUhffiGOH/aLm2Z6kfUW8RC1SnEeQWVfG6Zj8gsg+pLgJjJVYuG30ua24Pgw4sZz0hc/xVNs7hiHHjUK8o6h+/2gvK1e7ZJvyUEv/NhDL/hPbvo1XqfzgNFkP1gZFNIDJEjXATyD9nSsrd6/GYqLFpHiho2I1eoSTdkG6NSwh4HA5LhxSmCc7KgHiPDBezTnQ7kB/OGKqmsHFxHmZMyYj5chKiwA+M7nWzfGMCBdP/LA=",
+      "falcon_verify_key": "LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUhZd0VBWUhLb1pJemowQ0FRWUZLNEVFQUNJRFlnQUUwMWdhemlvb2E3V2czYncrZGYyZStHa3BZaDAra3ZqUwpxUnRISW1UQkQzd3ZwR0IrMkZSaFdWL1VMQ0FvVnB4U05zZ1d0N1NDRTIxVGpQaDd1Y2FhcTB5cGVuU3ZlQTgzCllKc0ZkWTNYWWFySXRtTWluWnJlQlFSdDZBOVpuWGN4Ci0tLS0tRU5EIFBVQkxJQyBLRVktLS0tLQo=",
+      "registered_at": 1776753907,
+      "active": true,
+      "block": 1000,
+      "access_granted": true
+    },
+    "4d7655c7-1157-439c-bb4a-3fbfc208fbd9": {
+      "user_id": "4d7655c7-1157-439c-bb4a-3fbfc208fbd9",
+      "wallet": "0x1f699173d5e1e5f2ce63100ce0d97a0258a6d8a2",
+      "name": "Dr. Priya Reddy",
+      "role": "doctor",
+      "email": "priya@quantumemr.com",
+      "kyber_public_key": "Mf8iUBT2n58BhGcoimvobedyILvifj/K+69+hK2QYXObcMMNgdwkwvAh4qW3iZSLrimWufWYU0jkUX+jC48nv03XvoO0zs5lhqwP2hJPNDGRooc54t8w6sOKuyVBbaMnWmPqBSooI0cmUE5ZSq4XUjh9dzf01O9weWjfOORYGjJ0iit45sF5bTxKDlD3S9t+jx+PTq1AFW0lVB/IcH6DmMN0T8/ttSQ/NJGHetkvaVCzg9qSOTzUS/AGjz7uMTLl4EuSUss5vkfkXrpx9yU1ajF8IMalBwDdypjV2XkYExuTXfoYVxUobpXiq5Kw6oPEgYNJzChYbvm7H/ghVE6PvVjpWRqD4CGrIuj37L+53F1NJQ0YsVDGL4M38PEBVjTQl9RAfrRycdi6VIHVelrJQeB0/4595+q68a59TYorcrVd2Np+4W7hb/iVCJaqFAIRxuuv86uNJVIg155fhPjL/BZ7TX0OmzSEOeVOBj5LdOKpIOMD5cMrW6bKDbnsGhP968PymR33ih8YxS6xDj7m9haT6jm1lzKhHxg1J4TVz9mmLM8jPv9o0pKhyfDZNxd32MeVmaREReBjT3tynF87O5+ZCUHGn/CAXCmFjkmOxiOEvds7RI5aX1g5i5DwBiJbyqex4IpLfm3+Kvt8DJmdFN4vxLbeGXldwic+ZiEY/YtZbb1s2+aPPvw2Kh0+Zl7no4RSG5zoT1BVoaY4YkqS8HupiIuqy0RohCxXa8Gb3x/I7ak9ND9NDFOqRt5C5sEg5hSS6al6/UmO3G8wL1M20XGheSt9elkoxDVxSQtcRvCFIP7sdfHF5TNZr+Jz64Q//krt3aAXe748ADbGUeXCkZ+YCJSHsLtUO3cC4R9pX/4ezOmtmOeLVR018NyYBWo4xrXSIBTe1eP7Ldg0fTWIaEt426PGm+1OyqOLLOOt3yIUlV4Gz6bzVs6JL6w+yMGf2FLMN/nOSgO/hl8F4X1cewsRSa7dRpaWS+WaknjyMRZxoVQGyr1qqfzKuQChSQVK29pRS3BDWy256KMowXIih8UdMiLtHUfaSMaOlXclZfQ=",
+      "falcon_verify_key": "LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUhZd0VBWUhLb1pJemowQ0FRWUZLNEVFQUNJRFlnQUUxcVVkV2VvbGd5UVBxcHVhTnVOSGs3TTJYN0RsM3pGWQpmZGFMRTZBTWtWbnBKUUIxelF6OUw2UDQwMTgwWjM3cWhPdlpwcnBjQlRubkU1YjdEVTdoOFBTZ1pqQUR4YU00CndvcXcxQVlwdTQ5dEdXQVpFYW1OWjFuNmdTWUg0c2crCi0tLS0tRU5EIFBVQkxJQyBLRVktLS0tLQo=",
+      "registered_at": 1776753907,
+      "active": true,
+      "block": 1002,
+      "access_granted": false
+    },
+    "e056ead8-b091-40c0-a014-1ae9f7b6862d": {
+      "user_id": "e056ead8-b091-40c0-a014-1ae9f7b6862d",
+      "wallet": "0xbc81e6d2cf8e30d3ff2d052753f3a05af1d09272",
+      "name": "Rahul Kumar",
+      "role": "patient",
+      "email": "rahul@quantumemr.com",
+      "kyber_public_key": "mSoZvG5uRV05db3zSjlKgeBcJnw3cEDQNR1WEtR6Twyt7rNJQEBjpxRQyRXQi8YmC6UoYbdAnvcOZnGhGj/gOstPpCqZw5N48nFqpEVto5voJjPiJ1Ixn5ZPgvHLg6LlGg08+AS0pmZjkxVcGUjqeY5dAORgocFlHDDvXHB6vmx7RjbslmQ6DXQZU+fh4R43xCuU/Cmpfk2Se7PR/YN3V9iWME2gocjiygAhzWNkjkez2KUlczvN98ODkvHShM0Dfn9QxWQUQ8qXYkITCtB+u2wXJfysgip0n1rBwuZ7Kcpup4WLHZLfLu23BqKuCliNEV6TY3pr57a9Q/Z7fvDVio61i0b5RQkEYPoBiichTkzuScc/RIJMkFGXi6PXc6N9mTlQx+A+KlpWiazcEJyE8NO/uBUxaRrTH/dp8DrwBxo9KKi0XeVsg52RSPbq58ef2k4ILELlIL3tDNEtE6ODdJd4bGMHCeuOLt50I9XHG5/6bbVq1Q7yhAHnInocdUz74TCl9DyI8wo7We4C0SMjJFvnEIZyaX4141mezUrrTO9Gd3edXj+bHNbPZ7O1nKO7oX56iwXL+p/dUY2xBqKmRZJTKh7dgf54g211YqwqFjB6A767igMVc1UZYI/QTszqxfrVV3Zswa7U9F015mYE3CWJ6S7/+4aFmkjJA4my/p3m/k6PmZh/x1PUFYurObk+LlerpgDCEBLwcG/ik9alCjHwcYRk0KIyhVyyEDZZwGz4N3QjyOF41EHS7YGjP128wlOM4hL8vBKMliSroPVwzo9GZRT3aBUGYKOX7iX90XNHY7PAXiYt0Xxl6JULX0G6c1ciHBPln+xFjpfw420w1OxFwEz5VucA35ax/fMpyDhPJ4WUTlblGo5MHrsPGkqOfDE8ufuDGLMiKl5XYT3FoVGjqITcx5TM9CA0yWoofaYroe7lndobis89XbkEESMo/C191RuVTywtfjlL7bhAHk+MhxHjaOy8rEAitBv8L3uiO6MTqczrHDmh4kCMfz9Hy8XUJj5ayS8rMO7QnWxCqpKeUGU+/tAs7AKbS8aa6Bg=",
+      "falcon_verify_key": "LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUhZd0VBWUhLb1pJemowQ0FRWUZLNEVFQUNJRFlnQUVUT0dPcTB2WHIvSXJVZm1EbGxWVjRXM2hxRW1QaUZ0eApmT1d0SmRINDAyRGRXSEtLU2NPa1Joc1FNRUVUVzRQT0ZrRVBxWTVNb0FMWHlKQkRtM2hYYVdrSkRkYm5lS3dUCnZmcm05UXI1S3FZd2lpRHhpd1o2N0RLSVVUQmo1R05aCi0tLS0tRU5EIFBVQkxJQyBLRVktLS0tLQo=",
+      "registered_at": 1776753908,
+      "active": true,
+      "block": 1004
+    },
+    "b77be455-bf08-4a00-9f32-f0839ba507a9": {
+      "user_id": "b77be455-bf08-4a00-9f32-f0839ba507a9",
+      "wallet": "0x6dd289946aaf30ed089a36aa53d881ff38afd22a",
+      "name": "Sneha Patel",
+      "role": "patient",
+      "email": "sneha@quantumemr.com",
+      "kyber_public_key": "lXMQLoWdPbIH7mV4HDTetitlM/oj2us+bEqU8d0r7LgQ0JOSp4ad0kgjJN6nG5djzn2HO8JsEonJB79wSwMqiTyiYcEI7zyxdBZ6qUWjtF4CSml/tJHYdQI/cf1uiPUKhqXWzwLrG3NRsc1CqZh+6fbBe3uzHfPyCZyc4uSSTChMier/Yuy8NXudJtJELjRMIjDYSDRmUFM1hp6lGK4M5fQZjRDfnSHC/QnrdTJzqtF90bAp8I+NJ/DUl+KAMkyqAOGxvajMNFwFkZz10W0MOVjKf6fzJo59bpazFRMn9ravh3kqM+9NLt6CzWvONmYkciuNg2UDDpD8lf0RQxYNOHoj3mwwCfeJ/im4Gtm6uAldi0N6qd1KCFOhYGzkhoEnnO9Tl6F5xrBDeLm6IgtXAzUsMIyMsSEWU70NzYRSphBmRFiKnJbP2YUwqo/GQSMRx9dy/F3Lgqf5MpL1w2PUXDO6jjPloEXhoATEaMiKJymP5C8LJVswJv+1SzfA7rzJXgnIBi62r2AFAsBPQEuW4UJYI3sBpPXmeFUr4Jn9qlDAem1iAFKImAKypzOnE7lqC75Ox+ZXX/eTiR1bv3lGS6CI5WjL/TLmxmQGENFTwjuzUeb4I5VeI/OCXaTeb5Hmalox091oQ1Q12914H2lHVmW5nvaACWaF79LMQyVnnmgXdrOw/FMK2TpOmfwVCPSWSoJHKNUd8v8GIBrn1jt0zx7sNvHHLxd86h7ugHNmqru2gSBr+WhE/hwxz86dDRrOLH8z8EJ9WIa2qiOkVWzqwmYbsYVUCFn1XxmEgf+SGTjPLBFt7sxeIJHMajHT+oK0B0MnA3eWpasGfzK8+RCSvbGq9tUpIpXM6AEfreaqxzWaKWpwnhfqPDXVDMmjEqSd8zc8ytJUhpLTLsUwMyYcx8MR5N6THCI84gUY/RWF7FBPPgYRkfcmkZi/Y3RQefBxgXf9ajnNTj42PLDShxE7n36zABobctSbsiVn17QD0RbsDhYgCatFc7O9GQzwR/cKKmKLxlHt/g/RCUyxcmbgNxtKSiXsAdQHyakqw2W0Piw=",
+      "falcon_verify_key": "LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUhZd0VBWUhLb1pJemowQ0FRWUZLNEVFQUNJRFlnQUVjSmJiZTJHN1J5QVNoeFZTZEo2aWFwRU9vNElid3dSWApHMkxtdERtNlhWWDJDcEVuNE8vTkRZODduM2ZsZ2FST3grYzcrMi9mUVg0c2lCeGpsWklidlRqdEpDQVpOWTAxClA2Nk9DdWFBakIxVUdPUFppUjBIUCtFVEl5bkVsSG1SCi0tLS0tRU5EIFBVQkxJQyBLRVktLS0tLQo=",
+      "registered_at": 1776753908,
+      "active": true,
+      "block": 1006
+    }
+  },
+  "prescriptions": {
+    "eac90e48-11fd-4fc5-8f96-4563a47750fe": {
+      "rx_id": "eac90e48-11fd-4fc5-8f96-4563a47750fe",
+      "patient_id": "e056ead8-b091-40c0-a014-1ae9f7b6862d",
+      "doctor_id": "bf556823-28b8-434a-a7de-3bbc63e7d04f",
+      "data_hash": "fed5774d3c10cc7f9bf1aebddf49310bd1114655b887c5d125ec51cc1472d438",
+      "ciphertext_cid": "local-bbf2aec57c771ea2b76191927c476310",
+      "kyber_ciphertext": "qj2+VjZeiRV7dXcLltBwS6m1MDGtwzlAaYw6CHxy1gfOxG+AUmmFUfR9C+GgSKIhLhY8t9LIN7aPsXNMmlggZtJkgkgajnsno4jcWRV1hMshhwja05CmYTdO9hl6Xblysoud5lLH3EcbBOAz8knexYTSbZhtlwsT/4csK7HF/cizPqN4AXSdvzqlX8fdvJr+Zkl8zlQqzJ3kqJy/Jis9zXeSN5QqboDbaHja9T9UmtBdUmy8iaFkkv4IcMYXzW6e2vNrGbcokOdWnGtatrA9S5VovPdYKwrc6i6rI4eGAtNgGi37d3aJ5wIn+kHrezV1XJPe3kkdpW0z4qyGp0NLm1BHtxE0NFNyEf6VGLHAJ2Rv/+xGiOsDx1O6xhAqJW9wfE6fM1YfbF8731KUiqaVtI7wWS4xgT2UhLlwK6vNteeYAi3wqeZ54MlUH24aWRDxsNXyoVcGov9V32xGT+qn5alfJPdxB3TXYwQrhogcpPnKZqo+o+wWExwt+JPv5lVwTxatmzQe07z86P6x9WUSFEjQTebo8wy/sArZKHuQFzrWbSg2bl+choD2ZwAJa2eD7x50Ngysw4zfwasTiy1rpyTT9hBgCN7nnQUUORPAlFGHxN2FZysYRPs35oRE3N2v/Jq0hYwjL4bhr+m/TcN7elqgVkUXersqRolWQHJpPT7yOZE1ucsvNHWOKtyNFpBIaEMab0PyjTUwgPHqmTAYS3vOyi8VfjBXo2sNm6zngbDEzbgsD/fUrEZADxG76RdDBSj/PeG92XmZgwuTGUdRPvLNh28Dg+bQhEdr7Rtj8+MR/wfhsnF8lJ5CPAPazMpNUKWA5zPiRtLDYV1SKSFS0DP6bQJOS6umVijzRZSF9pVfOA9A4smukSdJrVpEwIB32TB58lUfcl0snj6ITKmIuQe089NlPIBT+x4yG+CsSxzD4pAxO5sMiTUi71bOMl0YanqCKiXnSQdxQLKbcHBnsdjNZ44FwG0x9wHg95RaMmhBWkZR/gQFtx8EVS4BYhkR",
+      "created_at": 1776754042,
+      "revoked": false,
+      "block": 1011
+    }
+  },
+  "appointments": {
+    "fcbf9b1b-2b57-4f96-a615-00b09bfe055d": {
+      "appt_id": "fcbf9b1b-2b57-4f96-a615-00b09bfe055d",
+      "patient_id": "e056ead8-b091-40c0-a014-1ae9f7b6862d",
+      "doctor_id": "bf556823-28b8-434a-a7de-3bbc63e7d04f",
+      "scheduled_at": 1776840387,
+      "created_at": 1776753987,
+      "confirmed": true,
+      "completed": false,
+      "kyber_exchange_data": "qj2+VjZeiRV7dXcLltBwS6m1MDGtwzlAaYw6CHxy1gfOxG+AUmmFUfR9C+GgSKIhLhY8t9LIN7aPsXNMmlggZtJkgkgajnsno4jcWRV1hMshhwja05CmYTdO9hl6Xblysoud5lLH3EcbBOAz8knexYTSbZhtlwsT/4csK7HF/cizPqN4AXSdvzqlX8fdvJr+Zkl8zlQqzJ3kqJy/Jis9zXeSN5QqboDbaHja9T9UmtBdUmy8iaFkkv4IcMYXzW6e2vNrGbcokOdWnGtatrA9S5VovPdYKwrc6i6rI4eGAtNgGi37d3aJ5wIn+kHrezV1XJPe3kkdpW0z4qyGp0NLm1BHtxE0NFNyEf6VGLHAJ2Rv/+xGiOsDx1O6xhAqJW9wfE6fM1YfbF8731KUiqaVtI7wWS4xgT2UhLlwK6vNteeYAi3wqeZ54MlUH24aWRDxsNXyoVcGov9V32xGT+qn5alfJPdxB3TXYwQrhogcpPnKZqo+o+wWExwt+JPv5lVwTxatmzQe07z86P6x9WUSFEjQTebo8wy/sArZKHuQFzrWbSg2bl+choD2ZwAJa2eD7x50Ngysw4zfwasTiy1rpyTT9hBgCN7nnQUUORPAlFGHxN2FZysYRPs35oRE3N2v/Jq0hYwjL4bhr+m/TcN7elqgVkUXersqRolWQHJpPT7yOZE1ucsvNHWOKtyNFpBIaEMab0PyjTUwgPHqmTAYS3vOyi8VfjBXo2sNm6zngbDEzbgsD/fUrEZADxG76RdDBSj/PeG92XmZgwuTGUdRPvLNh28Dg+bQhEdr7Rtj8+MR/wfhsnF8lJ5CPAPazMpNUKWA5zPiRtLDYV1SKSFS0DP6bQJOS6umVijzRZSF9pVfOA9A4smukSdJrVpEwIB32TB58lUfcl0snj6ITKmIuQe089NlPIBT+x4yG+CsSxzD4pAxO5sMiTUi71bOMl0YanqCKiXnSQdxQLKbcHBnsdjNZ44FwG0x9wHg95RaMmhBWkZR/gQFtx8EVS4BYhkR",
+      "block": 1009,
+      "doctor_name": "Dr. Arjun Sharma",
+      "patient_name": "Rahul Kumar"
+    }
+  },
+  "patient_rxs": {
+    "e056ead8-b091-40c0-a014-1ae9f7b6862d": [
+      "eac90e48-11fd-4fc5-8f96-4563a47750fe"
+    ]
+  },
+  "doctor_appts": {
+    "bf556823-28b8-434a-a7de-3bbc63e7d04f": [
+      "fcbf9b1b-2b57-4f96-a615-00b09bfe055d"
+    ]
+  },
+  "patient_appts": {
+    "e056ead8-b091-40c0-a014-1ae9f7b6862d": [
+      "fcbf9b1b-2b57-4f96-a615-00b09bfe055d"
+    ]
+  },
+  "access_grants": {
+    "e056ead8-b091-40c0-a014-1ae9f7b6862d:bf556823-28b8-434a-a7de-3bbc63e7d04f": true
+  },
+  "re_enc_keys": {
+    "e056ead8-b091-40c0-a014-1ae9f7b6862d:bf556823-28b8-434a-a7de-3bbc63e7d04f": "2c3bff808f683bc9df173589726b6743562947e4067875c4462a1bab4d4f1653"
+  },
+  "audit_log": [
+    {
+      "resource_id": "bf556823-28b8-434a-a7de-3bbc63e7d04f",
+      "actor": "0x0db1d4adbe5ea6e29ffb07da0a5b2dbe2ebb954e",
+      "action": "REGISTER_USER",
+      "timestamp": 1776753907,
+      "block": 1000
+    },
+    {
+      "resource_id": "4d7655c7-1157-439c-bb4a-3fbfc208fbd9",
+      "actor": "0x1f699173d5e1e5f2ce63100ce0d97a0258a6d8a2",
+      "action": "REGISTER_USER",
+      "timestamp": 1776753907,
+      "block": 1002
+    },
+    {
+      "resource_id": "e056ead8-b091-40c0-a014-1ae9f7b6862d",
+      "actor": "0xbc81e6d2cf8e30d3ff2d052753f3a05af1d09272",
+      "action": "REGISTER_USER",
+      "timestamp": 1776753908,
+      "block": 1004
+    },
+    {
+      "resource_id": "b77be455-bf08-4a00-9f32-f0839ba507a9",
+      "actor": "0x6dd289946aaf30ed089a36aa53d881ff38afd22a",
+      "action": "REGISTER_USER",
+      "timestamp": 1776753908,
+      "block": 1006
+    },
+    {
+      "resource_id": "e056ead8-b091-40c0-a014-1ae9f7b6862d",
+      "actor": "e056ead8-b091-40c0-a014-1ae9f7b6862d",
+      "action": "GRANT_ACCESS:bf556823-28b8-434a-a7de-3bbc63e7d04f",
+      "timestamp": 1776753986,
+      "block": 1008
+    },
+    {
+      "resource_id": "fcbf9b1b-2b57-4f96-a615-00b09bfe055d",
+      "actor": "e056ead8-b091-40c0-a014-1ae9f7b6862d",
+      "action": "BOOK_APPOINTMENT",
+      "timestamp": 1776753987,
+      "block": 1009
+    },
+    {
+      "resource_id": "fcbf9b1b-2b57-4f96-a615-00b09bfe055d",
+      "actor": "bf556823-28b8-434a-a7de-3bbc63e7d04f",
+      "action": "CONFIRM_APPOINTMENT",
+      "timestamp": 1776754030,
+      "block": 1010
+    },
+    {
+      "resource_id": "eac90e48-11fd-4fc5-8f96-4563a47750fe",
+      "actor": "bf556823-28b8-434a-a7de-3bbc63e7d04f",
+      "action": "CREATE_PRESCRIPTION",
+      "timestamp": 1776754042,
+      "block": 1011
+    }
+  ],
+  "block_number": 1012,
+  "tx_count": 12
+}

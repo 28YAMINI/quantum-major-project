@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}My Prescriptions{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="breadcrumb"><a href="{{ url_for('patient.dashboard') }}">Dashboard</a> / Prescriptions</div>
+  <h1 class="page-title">My Prescriptions</h1>
+  <p class="page-subtitle">All prescriptions are encrypted with your Kyber private key</p>
+</div>
+
+{% if prescriptions %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Prescription ID</th>
+        <th>Doctor</th>
+        <th>Blockchain Hash</th>
+        <th>Issued</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for rx in prescriptions %}
+      <tr>
+        <td><span style="font-family:var(--mono);font-size:12px">{{ rx.rx_id[:16] }}…</span></td>
+        <td>Dr. {{ rx.doctor_name }}</td>
+        <td>
+          <span class="hash" style="font-size:10px;padding:2px 6px">
+            {{ rx.data_hash[:24] if rx.data_hash else 'N/A' }}…
+          </span>
+        </td>
+        <td style="font-size:12px;color:var(--text3)">Block #{{ rx.block }}</td>
+        <td>
+          {% if rx.revoked %}
+          <span class="badge badge-danger">Revoked</span>
+          {% else %}
+          <span class="badge badge-success">Active</span>
+          {% endif %}
+        </td>
+        <td>
+          <div style="display:flex;gap:6px">
+            <a href="{{ url_for('patient.view_prescription', rx_id=rx.rx_id) }}" class="btn btn-outline btn-sm">👁 View</a>
+            <a href="{{ url_for('patient.download_prescription', rx_id=rx.rx_id) }}" class="btn btn-outline btn-sm">⬇ Download</a>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="card" style="text-align:center;padding:60px">
+  <div style="font-size:48px;margin-bottom:16px">Rx</div>
+  <div style="font-size:18px;font-weight:600;margin-bottom:8px">No prescriptions yet</div>
+  <div style="color:var(--text3);font-size:14px;margin-bottom:20px">Book an appointment with a doctor to get started</div>
+  <a href="{{ url_for('patient.doctor_list') }}" class="btn btn-primary">Find a Doctor →</a>
+</div>
+{% endif %}
+
+<div class="card" style="margin-top:20px;background:rgba(45,212,191,.04);border-color:rgba(45,212,191,.2)">
+  <div style="font-size:13px;color:var(--teal);font-weight:600;margin-bottom:8px">🔒 How your prescriptions are secured</div>
+  <div style="font-size:13px;color:var(--text2);line-height:1.8">
+    1. Doctor generates shared secret via <strong>CRYSTALS-Kyber-512</strong> key exchange using your public key.<br/>
+    2. Prescription is encrypted with <strong>AES-256-GCM</strong> using HKDF-derived key.<br/>
+    3. Encrypted blob stored off-chain; SHA3-256 hash recorded on <strong>Ethereum blockchain</strong>.<br/>
+    4. Only you can decrypt using your <strong>Kyber private key</strong> (stored encrypted on your device).
+  </div>
+</div>
+{% endblock %}

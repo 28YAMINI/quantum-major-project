@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% block title %}Write Prescription{% endblock %}
+{% block extra_styles %}
+<style>
+.med-row{display:grid;grid-template-columns:2fr 1fr 1.5fr 1.5fr auto;gap:10px;align-items:end;margin-bottom:10px;padding:14px;background:var(--bg3);border-radius:var(--radius);border:1px solid var(--border)}
+.remove-med{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.2);color:var(--danger);border-radius:6px;padding:8px 12px;cursor:pointer;font-size:12px}
+.remove-med:hover{background:rgba(248,113,113,.2)}
+</style>
+{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="breadcrumb"><a href="{{ url_for('doctor.dashboard') }}">Dashboard</a> / <a href="{{ url_for('doctor.appointments') }}">Appointments</a> / Write Prescription</div>
+  <h1 class="page-title">Write Prescription</h1>
+  <p class="page-subtitle">For patient: <strong>{{ patient.name }}</strong></p>
+</div>
+
+<div class="card" style="background:rgba(45,212,191,.04);border-color:rgba(45,212,191,.2);margin-bottom:20px;padding:14px">
+  <div style="font-size:13px;color:var(--teal)">
+    🔑 <strong>Kyber key exchange complete.</strong> Prescription will be encrypted with AES-256-GCM derived from Kyber shared secret and stored with tamper-proof hash on Ethereum blockchain.
+  </div>
+</div>
+
+<form method="POST">
+  <div style="display:grid;grid-template-columns:2fr 1fr;gap:20px">
+    <div>
+      <div class="card">
+        <div class="card-title" style="margin-bottom:20px">Patient & Diagnosis</div>
+        <div class="form-group">
+          <label>Patient</label>
+          <input type="text" value="{{ patient.name }}" disabled style="opacity:.6"/>
+        </div>
+        <div class="form-group">
+          <label>Your Speciality</label>
+          <input type="text" name="speciality" placeholder="e.g. General Physician, Cardiologist" value="General Physician"/>
+        </div>
+        <div class="form-group">
+          <label>Diagnosis *</label>
+          <textarea name="diagnosis" placeholder="e.g. Acute bacterial upper respiratory tract infection" required rows="3"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+          <div class="card-title">Medications *</div>
+          <button type="button" onclick="addMed()" class="btn btn-primary btn-sm">+ Add Medication</button>
+        </div>
+        <div id="meds-container">
+          <!-- Header labels -->
+          <div style="display:grid;grid-template-columns:2fr 1fr 1.5fr 1.5fr auto;gap:10px;margin-bottom:6px;padding:0 14px">
+            <span style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px">Drug Name</span>
+            <span style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px">Dose</span>
+            <span style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px">Frequency</span>
+            <span style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px">Duration</span>
+            <span></span>
+          </div>
+          <div class="med-row">
+            <input type="text" name="med_name[]" placeholder="Amoxicillin" required/>
+            <input type="text" name="med_dose[]" placeholder="500mg"/>
+            <input type="text" name="med_freq[]" placeholder="3x daily"/>
+            <input type="text" name="med_dur[]" placeholder="7 days"/>
+            <button type="button" class="remove-med" onclick="removeMed(this)">✕</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-title" style="margin-bottom:16px">Additional Notes</div>
+        <div class="form-group">
+          <label>Doctor's Notes</label>
+          <textarea name="notes" rows="5" placeholder="Additional instructions, warnings, or observations…"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Follow-up</label>
+          <input type="text" name="followup" placeholder="e.g. Return after 1 week if no improvement" value="As needed"/>
+        </div>
+      </div>
+
+      <div class="card" style="background:var(--bg3)">
+        <div style="font-size:13px;font-weight:600;margin-bottom:12px">Security Preview</div>
+        <div style="font-size:12px;color:var(--text2);line-height:2">
+          <div>🔐 Kyber ciphertext: on-chain</div>
+          <div>🔒 EMR blob: AES-256-GCM</div>
+          <div>📋 Data hash: blockchain</div>
+          <div>✍ Doctor sig: FALCON-512</div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center">
+        🔐 Encrypt &amp; Store on Blockchain
+      </button>
+    </div>
+  </div>
+</form>
+
+<script>
+function addMed() {
+  const c = document.getElementById('meds-container');
+  const div = document.createElement('div');
+  div.className = 'med-row';
+  div.innerHTML = `
+    <input type="text" name="med_name[]" placeholder="Drug name" required/>
+    <input type="text" name="med_dose[]" placeholder="Dose"/>
+    <input type="text" name="med_freq[]" placeholder="Frequency"/>
+    <input type="text" name="med_dur[]" placeholder="Duration"/>
+    <button type="button" class="remove-med" onclick="removeMed(this)">✕</button>
+  `;
+  c.appendChild(div);
+}
+function removeMed(btn) {
+  const rows = document.querySelectorAll('.med-row');
+  if (rows.length > 1) btn.closest('.med-row').remove();
+}
+</script>
+{% endblock %}

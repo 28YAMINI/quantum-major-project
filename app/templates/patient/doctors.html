@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Find Doctors{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="breadcrumb"><a href="{{ url_for('patient.dashboard') }}">Dashboard</a> / Doctors</div>
+  <h1 class="page-title">Find a Doctor</h1>
+  <p class="page-subtitle">Browse registered doctors and book appointments</p>
+</div>
+
+{% if doctors %}
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px">
+  {% for doc in doctors %}
+  <div class="card card-sm" style="transition:border-color .2s" onmouseover="this.style.borderColor='var(--border2)'" onmouseout="this.style.borderColor='var(--border)'">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <div style="width:46px;height:46px;border-radius:50%;background:rgba(79,142,247,.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">⚕</div>
+      <div>
+        <div style="font-size:15px;font-weight:600">{{ doc.name }}</div>
+        <div style="font-size:12px;color:var(--text3)">{{ doc.email }}</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
+      <span class="badge badge-primary">Doctor</span>
+      <span class="security-chip" style="font-size:10px">Kyber-512</span>
+      {% if doc.access_granted %}
+      <span class="badge badge-success">Access Granted</span>
+      {% endif %}
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <!-- Book Appointment -->
+      <form method="POST" action="{{ url_for('patient.book_appointment', doctor_id=doc.user_id) }}" style="flex:1">
+        <input type="hidden" name="scheduled_at" value=""/>
+        <button type="submit" class="btn btn-primary btn-sm" style="width:100%">📅 Book Appointment</button>
+      </form>
+      <!-- Grant / Revoke Access -->
+      {% if doc.access_granted %}
+      <form method="POST" action="{{ url_for('patient.revoke_access', doctor_id=doc.user_id) }}">
+        <button type="submit" class="btn btn-danger btn-sm">Revoke Access</button>
+      </form>
+      {% else %}
+      <form method="POST" action="{{ url_for('patient.grant_access', doctor_id=doc.user_id) }}">
+        <button type="submit" class="btn btn-success btn-sm">Grant Access</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card" style="text-align:center;padding:60px">
+  <div style="font-size:48px;margin-bottom:16px">⚕</div>
+  <div style="font-size:18px;font-weight:600;margin-bottom:8px">No doctors registered yet</div>
+  <div style="color:var(--text3);font-size:14px">Ask doctors to register on the platform</div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block title %}View Prescription{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="breadcrumb"><a href="{{ url_for('patient.dashboard') }}">Dashboard</a> / <a href="{{ url_for('patient.prescriptions') }}">Prescriptions</a> / View</div>
+  <h1 class="page-title">Prescription Details</h1>
+  <p class="page-subtitle">Decrypted using your CRYSTALS-Kyber private key</p>
+</div>
+
+<div style="display:grid;grid-template-columns:2fr 1fr;gap:20px">
+  <div>
+    <!-- Prescription Card -->
+    <div class="card" style="border-top:3px solid var(--primary)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px">
+        <div>
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);margin-bottom:4px">Medical Prescription</div>
+          <div style="font-size:20px;font-weight:700">{{ rx_data.diagnosis }}</div>
+        </div>
+        <div style="text-align:right">
+          <span class="badge badge-success" style="margin-bottom:6px">Verified ✓</span>
+          <div style="font-size:11px;color:var(--text3)">Block #{{ rx.block }}</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--border)">
+        <div>
+          <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Patient</div>
+          <div style="font-size:15px;font-weight:600">{{ rx_data.patient_name }}</div>
+          <div style="font-size:12px;color:var(--text3)">ID: {{ rx_data.patient_id[:12] }}</div>
+        </div>
+        <div>
+          <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Prescribing Doctor</div>
+          <div style="font-size:15px;font-weight:600">Dr. {{ rx_data.doctor_name }}</div>
+          <div style="font-size:12px;color:var(--text3)">{{ rx_data.doctor_speciality }}</div>
+        </div>
+      </div>
+
+      <!-- Medications -->
+      <div style="margin-bottom:20px">
+        <div style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);margin-bottom:12px">Medications</div>
+        {% for med in rx_data.medications %}
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <div style="font-weight:600;font-size:15px">{{ med.name }}</div>
+            <span class="badge badge-primary">{{ med.dose }}</span>
+          </div>
+          <div style="font-size:13px;color:var(--text2)">{{ med.frequency }} — {{ med.duration }}</div>
+        </div>
+        {% endfor %}
+      </div>
+
+      {% if rx_data.notes %}
+      <div style="margin-bottom:16px">
+        <div style="font-size:13px;font-weight:600;color:var(--text3);margin-bottom:6px">Doctor's Notes</div>
+        <div style="font-size:14px;color:var(--text2);background:var(--bg3);padding:12px;border-radius:var(--radius);border-left:3px solid var(--primary)">{{ rx_data.notes }}</div>
+      </div>
+      {% endif %}
+
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--text3)">
+        <span>Follow-up: {{ rx_data.followup }}</span>
+        <a href="{{ url_for('patient.download_prescription', rx_id=rx.rx_id) }}" class="btn btn-outline btn-sm">⬇ Download</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Security Panel -->
+  <div>
+    <div class="card" style="background:rgba(45,212,191,.04);border-color:rgba(45,212,191,.2)">
+      <div style="font-size:13px;font-weight:600;color:var(--teal);margin-bottom:16px">🛡 Security Details</div>
+      <div style="font-size:12px;color:var(--text2);line-height:2">
+        <div><span style="color:var(--text3)">Algorithm:</span> Kyber-512 + AES-256-GCM</div>
+        <div><span style="color:var(--text3)">Signature:</span> FALCON-512</div>
+        <div><span style="color:var(--text3)">KDF:</span> HKDF-SHA3-256</div>
+        <div><span style="color:var(--text3)">Blockchain:</span> Ethereum</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:0">
+      <div style="font-size:13px;font-weight:600;margin-bottom:12px">Blockchain Record</div>
+      <div style="margin-bottom:10px">
+        <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Prescription ID</div>
+        <div class="hash">{{ rx.rx_id[:32] }}…</div>
+      </div>
+      <div style="margin-bottom:10px">
+        <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Data Hash (SHA3-256)</div>
+        <div class="hash">{{ rx.data_hash[:32] if rx.data_hash else 'N/A' }}…</div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Storage CID</div>
+        <div class="hash">{{ rx.ciphertext_cid[:24] if rx.ciphertext_cid else 'N/A' }}…</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

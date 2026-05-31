@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<style>
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.auth-card{width:100%;max-width:480px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);padding:40px}
+.auth-logo{text-align:center;margin-bottom:28px}
+.auth-logo h1{font-size:20px;font-weight:700;margin-bottom:4px}
+.role-selector{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:4px}
+.role-option{position:relative}
+.role-option input[type=radio]{position:absolute;opacity:0;width:0}
+.role-option label{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px;background:var(--bg3);border:2px solid var(--border2);border-radius:var(--radius);cursor:pointer;transition:all .15s;text-align:center}
+.role-option input:checked + label{border-color:var(--primary);background:var(--primary-glow)}
+.role-icon{font-size:24px}
+.role-name{font-size:13px;font-weight:600}
+.role-desc{font-size:11px;color:var(--text3)}
+.key-gen-notice{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:14px;font-size:12px;color:var(--text2);margin:16px 0}
+.key-gen-notice strong{color:var(--teal)}
+.auth-links{text-align:center;margin-top:20px;font-size:13px;color:var(--text3)}
+.auth-links a{color:var(--primary);text-decoration:none}
+</style>
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div style="font-size:32px;margin-bottom:8px">⚛</div>
+      <h1>Create Account</h1>
+      <p style="color:var(--text3);font-size:13px">Quantum-safe keys generated automatically</p>
+    </div>
+    <form method="POST">
+      <div class="form-group">
+        <label>Select Role</label>
+        <div class="role-selector">
+          <div class="role-option">
+            <input type="radio" name="role" id="role-patient" value="patient" checked/>
+            <label for="role-patient">
+              <span class="role-icon">🏥</span>
+              <span class="role-name">Patient</span>
+              <span class="role-desc">View & manage your records</span>
+            </label>
+          </div>
+          <div class="role-option">
+            <input type="radio" name="role" id="role-doctor" value="doctor"/>
+            <label for="role-doctor">
+              <span class="role-icon">⚕️</span>
+              <span class="role-name">Doctor</span>
+              <span class="role-desc">Issue prescriptions</span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Dr. Arjun Sharma" required/>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="arjun@hospital.com" required/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Min. 8 characters" required minlength="8"/>
+        <div class="form-hint">Used to encrypt your private keys locally</div>
+      </div>
+      <div class="key-gen-notice">
+        🔑 Upon registration, the system will automatically generate:<br/>
+        <strong>CRYSTALS-Kyber-512</strong> keypair for quantum-safe key exchange<br/>
+        <strong>FALCON-512</strong> keypair for post-quantum digital signatures<br/>
+        Your private keys are encrypted with your password and never leave your device.
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:12px">
+        Generate Keys & Register →
+      </button>
+    </form>
+    <div class="auth-links">
+      Already registered? <a href="{{ url_for('auth.login') }}">Log in</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
